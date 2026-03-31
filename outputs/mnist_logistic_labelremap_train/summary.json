@@ -1,0 +1,10 @@
+{
+  "dataset": "mnist",
+  "model": "logistic",
+  "shift_type": "label_remap",
+  "selection": "train",
+  "best_shift_acc": 0.9243,
+  "worst_shift_acc": 0.4328,
+  "mean_shift_acc": 0.67154375,
+  "max_gap": 0.5671999999999999
+}

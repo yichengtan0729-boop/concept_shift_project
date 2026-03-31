@@ -1,0 +1,43 @@
+screen -S conceptshift
+source ~/anaconda3/etc/profile.d/conda.sh
+conda create -n conceptshift python=3.10 -y
+conda activate conceptshift
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+pip install numpy matplotlib scikit-learn
+cd ~
+mkdir -p concept_shift_project
+unzip concept_shift_project.zip -d concept_shift_project
+cd concept_shift_project
+mkdir -p data
+mkdir -p outputs
+ls
+ls scripts
+python -c "import torch, torchvision, numpy, matplotlib, sklearn; print('torch=', torch.__version__); print('torchvision=', torchvision.__version__); print('cuda_available=', torch.cuda.is_available()); print('cuda=', torch.version.cuda)"
+nvidia-smi
+cd ~/concept_shift_project
+python scripts/train_fmnist_cnn_consistency.py \
+  --dataset fashion_mnist \
+  --train-sizes 10000 40000 \
+  --shift-type label_remap \
+  --shift-strength 0.1 0.3 0.4 \
+  --epochs 8 \
+  --batch-size 128 \
+  --lr 1e-3 \
+  --weight-decay 0.0 1e-4 \
+  --selection pseudo_shift \
+  --lambda-cons 0.2 0.5 \
+  --output-dir outputs/fmnist_cnn_consistency_fast \
+  2>&1 | tee outputs/fmnist_cnn_consistency_fast.log
+python scripts/train_fmnist_cnn_consistency.py \
+  --dataset fashion_mnist \
+  --train-sizes 10000 40000 \
+  --shift-type label_remap \
+  --shift-strength 0.1 0.3 0.4 \
+  --epochs 8 \
+  --batch-size 128 \
+  --lr 1e-3 \
+  --weight-decay 0.0 1e-4 \
+  --selection train \
+  --lambda-cons 0.0 \
+  --output-dir outputs/fmnist_cnn_baseline_fast \
+  2>&1 | tee outputs/fmnist_cnn_baseline_fast.log

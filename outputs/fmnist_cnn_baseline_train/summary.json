@@ -1,0 +1,10 @@
+{
+  "dataset": "fashion_mnist",
+  "model": "cnn_consistency",
+  "shift_type": "label_remap",
+  "selection": "train",
+  "best_shift_acc": 0.9176,
+  "worst_shift_acc": 0.5118,
+  "mean_shift_acc": 0.7192999999999999,
+  "max_gap": 0.4447833333333333
+}
